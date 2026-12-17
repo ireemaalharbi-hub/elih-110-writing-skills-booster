@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>ELIH 110 – Writing Skills Booster</title>
+<style>
+:root{
+ --navy:#172554;--blue:#2563eb;--sky:#eaf3ff;--teal:#0f766e;--mint:#e7f8f3;
+ --ink:#182235;--muted:#64748b;--line:#dbe4f0;--paper:#fff;--bg:#f4f7fb;
+ --gold:#f59e0b;--red:#b42318;--green:#13795b;--shadow:0 12px 32px rgba(23,37,84,.09)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:linear-gradient(120deg,#172554,#1d4ed8);color:#fff;padding:24px max(20px,calc((100% - 1120px)/2)) 28px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:800;color:#bfdbfe}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12;margin:10px 0}
+.subtitle{color:#dbeafe;max-width:720px;margin:0}
+.tag{border:1px solid #ffffff55;border-radius:999px;padding:6px 11px;font-size:.78rem;color:#eff6ff}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+.progress-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin-top:-4px}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-weight:750}
+.progress-track{height:10px;background:#e8eef7;border-radius:99px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0f766e,#38bdf8);transition:width .35s}
+.stage-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:18px 0}
+.stage-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;padding:12px 8px;text-align:left;transition:.2s}
+.stage-tab strong{display:block;font-size:.88rem}.stage-tab small{color:var(--muted)}
+.stage-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.stage-tab.active small{color:#c7d2fe}
+.stage-tab.done{border-color:#7dd3b0;background:#f0fdf8}
+.stage-tab.done:after{content:" ✓";color:var(--green);font-weight:900}
+main{min-height:500px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:850}
+h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:4px 0 7px;color:var(--navy)}
+h3{margin:0 0 8px;color:var(--navy);font-size:1.12rem}
+.lead{color:var(--muted);margin:0;max-width:760px}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:5px 10px;background:var(--sky);color:#1d4ed8;font-size:.78rem;font-weight:800}
+.card{border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0;background:#fff}
+.card.soft{background:#f8fbff}
+.card.success{border-color:#9bd9c1;background:#f1fcf7}
+.card.warning{border-color:#f3d28a;background:#fffbeb}
+.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bad-example,.good-example{border-radius:12px;padding:13px 14px}
+.bad-example{background:#fff1f0;border:1px solid #ffd0cb}
+.good-example{background:#edfbf5;border:1px solid #b7e6d1}
+.bad-example b{color:var(--red)}.good-example b{color:var(--green)}
+.example-grid p{margin:5px 0 0}
+.question{font-size:1.06rem;font-weight:750;margin:12px 0}
+.options{display:grid;gap:9px;margin:12px 0}
+.option{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;color:var(--ink);width:100%;transition:.15s}
+.option:hover{border-color:#7aa8f8;background:#f8fbff}
+.option.selected{border-color:var(--blue);background:#eff6ff}
+.option.correct{border-color:#4caf88;background:#edfbf5}
+.option.incorrect{border-color:#f08b83;background:#fff1f0}
+.option .letter{flex:0 0 26px;height:26px;border-radius:8px;background:#edf2f8;display:grid;place-items:center;font-weight:850;font-size:.82rem}
+.feedback{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.94rem}
+.feedback.good{background:#eaf8f1;color:#145b43;border:1px solid #b8e5d0}
+.feedback.bad{background:#fff4e5;color:#7c3f0b;border:1px solid #f4d39a}
+.feedback.neutral{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:800;background:var(--blue);color:#fff;box-shadow:0 4px 10px #2563eb22}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.secondary{background:#eaf0f8;color:var(--navy);box-shadow:none}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid #bfd2f5;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+textarea,.text-input,select{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}
+textarea:focus,.text-input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+textarea{min-height:100px;resize:vertical}
+.hint{margin-top:10px;color:#76520b;background:#fffbeb;border:1px solid #f4dfa7;border-radius:11px;padding:11px 13px}
+.hidden{display:none!important}
+.step-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.mini-progress{height:7px;background:#e9eef5;border-radius:99px;overflow:hidden;flex:1;min-width:100px;max-width:220px}
+.mini-progress span{display:block;height:100%;background:var(--teal);width:0;transition:.25s}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 12px}
+.chip.active{background:#eaf3ff;border-color:#7aa8f8;color:#1d4ed8;font-weight:750}
+.indent-demo{border:1px dashed #93a9c6;background:#f8fbff;border-radius:12px;padding:16px;font-family:Georgia,serif;line-height:1.8}
+.indent-demo p{margin:0}
+.indent-demo .indented{text-indent:2em}
+.sentence-builder{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.builder-output{background:#f8fbff;border:1px dashed #9bb4d8;border-radius:12px;padding:14px;min-height:65px}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checkline{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfdff}
+.checkline input{margin-top:5px;accent-color:var(--teal)}
+.model{font-family:Georgia,serif;line-height:1.9;background:#fbfcff;border:1px solid var(--line);padding:18px;border-radius:13px}
+.model p{margin:0;text-indent:2em}
+.score{font-size:1.8rem;font-weight:900;color:var(--teal)}
+
+.clinic-box{border:1px solid #b9d5f5;background:linear-gradient(135deg,#f3f8ff,#f0fbf8);border-radius:16px;padding:18px;margin:18px 0}
+.clinic-result{display:grid;gap:10px;margin-top:14px}
+.clinic-item{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px}
+.clinic-item h4{margin:0 0 5px;color:var(--navy);font-size:1rem}
+.clinic-item p{margin:5px 0}
+.clinic-item .revision{background:#f0fdf8;border-left:3px solid var(--teal);padding:9px 11px;border-radius:7px;margin-top:8px}
+
+.footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:22px}
+@media(max-width:720px){
+ .stage-nav{grid-template-columns:repeat(2,1fr)}
+ .stage-tab:last-child{grid-column:span 2}
+ .example-grid,.sentence-builder,.checklist{grid-template-columns:1fr}
+ .panel{padding:17px}
+}
+@media(max-width:420px){.stage-tab{padding:10px 8px}.stage-tab strong{font-size:.8rem}.stage-tab small{font-size:.7rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="topline"><div class="eyebrow">ELIH 110 · Academic Writing</div><div class="tag">Writing Task 2 · Process Paragraph</div></div>
+ <h1>Writing Skills Booster</h1>
+ <p class="subtitle">Spot the error. Fix the sentence. Build a stronger process paragraph about how a vaccine reaches a patient.</p>
+</header>
+<div class="wrap">
+ <section class="progress-card" aria-label="Overall progress">
+  <div class="progress-head"><span>Your learning journey</span><span id="progressText">0 of 5 stages completed</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ </section>
+ <nav class="stage-nav" aria-label="Learning stages" id="stageNav">
+  <button class="stage-tab active" data-stage="0"><strong>01 · Recognise</strong><small>Spot the errors</small></button>
+  <button class="stage-tab" data-stage="1"><strong>02 · Correct</strong><small>Repair sentences</small></button>
+  <button class="stage-tab" data-stage="2"><strong>03 · Apply</strong><small>Use each skill</small></button>
+  <button class="stage-tab" data-stage="3"><strong>04 · Construct</strong><small>Build sentences</small></button>
+  <button class="stage-tab" data-stage="4"><strong>05 · Final Challenge</strong><small>Write a paragraph</small></button>
+ </nav>
+ <main id="app" aria-live="polite"></main>
+ <div class="footer">ELIH 110 · Writing Task 2 Review · Work through the stages in order, or revisit any stage for extra practice.</div>
+</div>
+<script>
+const stagesDone=[false,false,false,false,false];
+let currentStage=0;
+const app=document.getElementById('app');
+const stageNames=['Recognise','Correct','Apply','Construct','Final Challenge'];
+function updateProgress(){
+ const n=stagesDone.filter(Boolean).length;
+ document.getElementById('progressText').textContent=`${n} of 5 stages completed`;
+ document.getElementById('progressFill').style.width=(n*20)+'%';
+ document.querySelectorAll('.stage-tab').forEach((b,i)=>{
+  b.classList.toggle('active',i===currentStage);b.classList.toggle('done',stagesDone[i]);
+ });
+}
+function goStage(i){currentStage=i;updateProgress();render();}
+document.querySelectorAll('.stage-tab').forEach(b=>b.addEventListener('click',()=>goStage(+b.dataset.stage)));
+function header(kicker,title,desc,tag){return `<div class="panel-head"><div><div class="kicker">${kicker}</div><h2>${title}</h2><p class="lead">${desc}</p></div><span class="pill">${tag}</span></div>`}
+function markDone(i){stagesDone[i]=true;updateProgress();}
+function nextButton(i){return `<div class="actions"><button class="btn teal" onclick="goStage(${i+1})">Continue to ${stageNames[i+1]} →</button><button class="btn secondary" onclick="goStage(${i})">Review this stage</button></div>`}
+const recognise=[
+ {skill:'Vague Language',q:'Which sentence uses a vague word instead of a specific academic noun?',opts:['Scientists study everything in the laboratory.','Scientists study the vaccine antigen in the laboratory.','Scientists work carefully in laboratories.'],a:0,why:'“Everything” is vague. The presentation recommends naming the specific subject: the vaccine antigen.'},
+ {skill:'Inappropriate Pronouns',q:'Which sentence maintains an objective academic tone and avoids second-person “you”?',opts:['Before testing on humans, you give the vaccine to small animals.','Before testing on humans, researchers give the experimental vaccine to small animal models.','Before testing on humans, they give it to them.'],a:1,why:'Use a clear academic noun such as “researchers” and specify “the experimental vaccine” and “small animal models”. Avoid “you” and unclear pronouns.'},
+ {skill:'Incorrect Verb Tense',q:'Which verb form is appropriate for a standard, repeated process?',opts:['Scientists are conducting clinical trials.','Scientists conducted clinical trials.','Scientists conduct clinical trials.'],a:2,why:'A process paragraph describes a standard routine, so use the Present Simple: “conduct”.'},
+ {skill:'Ignoring Paragraph Indentation',q:'What should the first line of an academic paragraph have?',opts:['A first-line indentation of about one tab / 0.5 inches.','A blank line before every sentence.','A heading in capital letters.'],a:0,why:'The presentation explains that a first-line indentation signals a new block of thought.'},
+ {skill:'Missing Phrasal Verbs',q:'Which revision uses the phrasal verb from the presentation?',opts:['Manufacturers do tests on vaccine lots.','Manufacturers carry out tests on vaccine lots.','Manufacturers make tests on vaccine lots.'],a:1,why:'“Carry out” is the phrasal verb used to replace the basic verb “do”. The model also uses “send out”.'},
+ {skill:'Lack of Supporting Details',q:'Which sentence adds a reason explaining why the FDA inspects a facility?',opts:['Third, the FDA inspects the manufacturing facility.','Third, the FDA inspects the manufacturing facility. This step ensures that the equipment is reliable for large-scale production.','Third, the FDA inspects the manufacturing facility. Then, the next step happens.'],a:1,why:'A strong process paragraph explains HOW or WHY a step happens. The added sentence explains why the inspection is necessary.'},
+ {skill:'No Complex Sentences',q:'Which sentence combines the ideas using a subordinating word?',opts:['The vaccines are packed. Workers transport them in cold chain refrigerators.','The vaccines are packed, and workers transport them.','Once the vaccines are packed, workers transport them using specialized cold chain refrigerators.'],a:2,why:'“Once” introduces a dependent clause. Together with the main clause, it forms a complex sentence.'},
+ {skill:'No Compound Sentences',q:'Which sentence correctly joins two equally important independent clauses?',opts:['The ACIP recommends the vaccine, so doctors can finally administer it.','Because the ACIP recommends the vaccine, doctors administer it.','The ACIP recommends the vaccine. So doctors can finally administer it.'],a:0,why:'A compound sentence joins two independent clauses with a coordinating conjunction. Here, use comma + “so”.'}
+];
+function renderRecognise(){
+ let idx=0,correct=0,answered=false;
+ app.innerHTML=`<section class="panel">${header('Stage 1 · Recognise','Can you spot the problem?','Read each example and choose the best answer. You will get feedback immediately after each choice.','8 questions')}
+ <div class="step-row"><span id="rqCount">Question 1 of 8</span><div class="mini-progress"><span id="rqBar"></span></div><span id="rqScore">0 correct</span></div>
+ <div id="rqArea"></div><div id="rqFeedback"></div><div class="actions"><button class="btn" id="rqNext" disabled>Next question →</button></div></section>`;
+ function show(){
+  answered=false;let q=recognise[idx];
+  document.getElementById('rqCount').textContent=`Question ${idx+1} of 8 · ${q.skill}`;
+  document.getElementById('rqBar').style.width=(idx/8*100)+'%';
+  document.getElementById('rqScore').textContent=`${correct} correct`;
+  document.getElementById('rqArea').innerHTML=`<div class="card soft"><span class="pill">${q.skill}</span><div class="question">${q.q}</div><div class="options">${q.opts.map((o,j)=>`<button class="option" data-choice="${j}"><span class="letter">${'ABC'[j]}</span><span>${o}</span></button>`).join('')}</div></div>`;
+  document.getElementById('rqFeedback').innerHTML='';
+  const nb=document.getElementById('rqNext');nb.disabled=true;nb.textContent=idx===7?'See my results':'Next question →';
+  document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(+b.dataset.choice));
+ }
+ function choose(n){
+  if(answered)return;answered=true;let q=recognise[idx],ok=n===q.a;if(ok)correct++;
+  document.querySelectorAll('[data-choice]').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===n&&!ok)b.classList.add('incorrect')});
+  document.getElementById('rqScore').textContent=`${correct} correct`;
+  document.getElementById('rqFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Correct! Well done.':'Not quite. Review the explanation.'}</b><br>${q.why}</div>`;
+  document.getElementById('rqNext').disabled=false;
+ }
+ document.getElementById('rqNext').onclick=()=>{
+  if(idx<7){idx++;show()}else{
+   markDone(0);document.getElementById('rqArea').innerHTML=`<div class="card success"><div class="score">${correct}/8</div><h3>Stage 1 complete!</h3><p>${correct>=6?'Excellent recognition. You are ready to edit.':'Good effort. You can revisit the questions and explanations at any time.'}</p></div>`;
+   document.getElementById('rqFeedback').innerHTML=`<div class="feedback neutral">Remember: specific nouns, clear pronouns, Present Simple verbs, indentation, phrasal verbs, supporting details, complex sentences and compound sentences all strengthen a process paragraph.</div>`;
+   document.getElementById('rqNext').classList.add('hidden');
+   app.querySelector('.actions').innerHTML=`<button class="btn teal" onclick="goStage(1)">Continue to Correct →</button><button class="btn secondary" onclick="renderRecognise()">Try again</button>`;
+  }
+ };show();
+}
+const corrections=[
+ {skill:'Vague Language',bad:'In the first step, scientists study everything in the laboratory to see if it works.',target:'In the first step, scientists study the vaccine antigen in the laboratory to see if it works.',hint:'Replace “everything” with the specific noun from the model.',key:['vaccine antigen','the vaccine antigen'],why:'“The vaccine antigen” tells the reader exactly what scientists study.'},
+ {skill:'Inappropriate Pronouns',bad:'Before testing on humans, you give the vaccine to small animals so they can check the safety.',target:'Before testing on humans, researchers give the experimental vaccine to small animal models to check its safety.',hint:'Avoid “you”. Name the people and the vaccine clearly.',key:['researchers give the experimental vaccine to small animal models'],why:'The revision uses objective academic language and clear nouns instead of second-person and unclear pronouns.'},
+ {skill:'Incorrect Verb Tense',bad:'Next, scientists are conducting clinical trials in three phases to see if the vaccine is safe for humans.',target:'Next, scientists conduct clinical trials in three phases to see if the vaccine is safe for humans.',hint:'Use the Present Simple for a standard process: scientists ____ clinical trials.',key:['conduct'],why:'“Conduct” is Present Simple. The process describes a standard routine, not an action happening right now.'},
+ {skill:'Missing Phrasal Verbs',bad:'Manufacturers do tests on the vaccine lots to ensure quality before they send them to hospitals.',target:'Manufacturers carry out tests on the vaccine lots to ensure quality before they send out the batches to hospitals.',hint:'Use “carry out” instead of “do”, and “send out” for distribution.',key:['carry out','send out'],why:'The phrasal verbs “carry out” and “send out” make the vocabulary more precise and academic.'},
+ {skill:'Lack of Supporting Details',bad:'Third, the FDA inspects the manufacturing facility.',target:'Third, the FDA inspects the manufacturing facility. This step ensures that the equipment is reliable for large-scale production.',hint:'Add one sentence explaining WHY the FDA inspects the facility.',key:['equipment','reliable','large-scale production'],why:'The added detail explains the purpose of the inspection instead of simply listing the step.'},
+ {skill:'No Complex Sentences',bad:'The vaccines are packed. Workers transport them using specialized cold chain refrigerators.',target:'Once the vaccines are packed, workers transport them using specialized cold chain refrigerators.',hint:'Begin with a subordinating word such as “Once”, “Before”, “After” or “When”.',key:['once','before','after','when'],why:'A dependent clause introduced by “Once” is joined to the main clause, creating a complex sentence.'},
+ {skill:'No Compound Sentences',bad:'The ACIP recommends the vaccine. Doctors can finally administer it to patients.',target:'The ACIP recommends the vaccine, so doctors can finally administer it to patients.',hint:'Join two independent clauses with comma + a coordinating conjunction (FANBOYS).',key:[', so',', and',', but',', yet',', or',', for',', nor'],why:'Both parts can stand alone as independent clauses. “So” joins them and shows the result.'}
+];
+function renderCorrect(){
+ let i=0,done=0;
+ app.innerHTML=`<section class="panel">${header('Stage 2 · Correct','Repair the sentence','Each sentence contains one of the common errors. Type a correction, check it, then compare it with the model answer.','7 edits')}
+ <div class="step-row"><span id="cCount">Correction 1 of 7</span><div class="mini-progress"><span id="cBar"></span></div><span id="cDone">0 corrected</span></div><div id="cArea"></div><div id="cFeedback"></div><div class="actions"><button class="btn" id="cCheck">Check my correction</button><button class="btn secondary" id="cReveal">Show model answer</button><button class="btn teal hidden" id="cNext">Next correction →</button></div></section>`;
+ function show(){
+  const q=corrections[i];document.getElementById('cCount').textContent=`Correction ${i+1} of 7 · ${q.skill}`;document.getElementById('cBar').style.width=(i/7*100)+'%';document.getElementById('cDone').textContent=`${done} reviewed`;
+  document.getElementById('cArea').innerHTML=`<div class="card"><span class="pill">${q.skill}</span><div class="bad-example" style="margin-top:12px"><b>Needs improvement</b><p>${q.bad}</p></div><label for="correctionInput"><b>Rewrite the sentence:</b></label><textarea id="correctionInput" placeholder="Type your improved sentence here..."></textarea><div class="hint"><b>Hint:</b> ${q.hint}</div></div>`;
+  document.getElementById('cFeedback').innerHTML='';document.getElementById('cCheck').classList.remove('hidden');document.getElementById('cReveal').classList.remove('hidden');document.getElementById('cNext').classList.add('hidden');
+ }
+ function reveal(){
+  const q=corrections[i];document.getElementById('cFeedback').innerHTML=`<div class="good-example"><b>Model answer</b><p>${q.target}</p></div><div class="feedback neutral">${q.why}</div>`;
+  done=Math.max(done,i+1);document.getElementById('cDone').textContent=`${done} reviewed`;document.getElementById('cCheck').classList.add('hidden');document.getElementById('cReveal').classList.add('hidden');document.getElementById('cNext').classList.remove('hidden');
+ }
+ document.getElementById('cCheck').onclick=()=>{
+  let val=document.getElementById('correctionInput').value.trim().toLowerCase(),q=corrections[i];
+  if(!val){document.getElementById('cFeedback').innerHTML='<div class="feedback bad">Write your correction first. Use the hint if you need help.</div>';return}
+  let hits=q.key.filter(k=>val.includes(k)).length;
+  let good=hits>=Math.min(2,q.key.length);
+  document.getElementById('cFeedback').innerHTML=`<div class="feedback ${good?'good':'bad'}"><b>${good?'Good revision!':'You are on the right track.'}</b> ${good?'You included the key language feature.':'Check the hint and make the target more specific.'} ${q.why}</div>`;
+  document.getElementById('cCheck').classList.add('hidden');document.getElementById('cReveal').classList.add('hidden');document.getElementById('cNext').classList.remove('hidden');
+  done=Math.max(done,i+1);document.getElementById('cDone').textContent=`${done} reviewed`;
+ };
+ document.getElementById('cReveal').onclick=reveal;
+ document.getElementById('cNext').onclick=()=>{if(i<6){i++;show()}else{markDone(1);document.getElementById('cArea').innerHTML='<div class="card success"><h3>All seven corrections reviewed!</h3><p>You have practised replacing vague language, improving pronouns and tense, adding phrasal verbs and details, and joining ideas.</p></div>';document.getElementById('cFeedback').innerHTML='';document.querySelector('.actions').innerHTML='<button class="btn teal" onclick="goStage(2)">Continue to Apply →</button><button class="btn secondary" onclick="renderCorrect()">Practise again</button>'}};
+ show();
+}
+function renderApply(){
+ let completed=new Set();
+ app.innerHTML=`<section class="panel">${header('Stage 3 · Apply','Use the skills in context','Complete these mini-challenges. Each one checks a different writing skill from the presentation.','8 mini-tasks')}
+ <div class="step-row"><span id="aCount">0 of 8 completed</span><div class="mini-progress"><span id="aBar"></span></div><span>Try every skill</span></div><div id="aArea"></div><div id="aFeedback"></div><div class="actions"><button class="btn teal" id="aNext" disabled>Next skill →</button></div></section>`;
+ const tasks=[
+  {s:'Vague Language',q:'Choose the most specific noun phrase.',opts:['the thing','the vaccine antigen','everything'],a:1,why:'“The vaccine antigen” identifies exactly what is being studied.'},
+  {s:'Inappropriate Pronouns',q:'Choose the clearest academic subject.',opts:['you','they','researchers'],a:2,why:'“Researchers” identifies who performs the action and avoids second-person “you”.'},
+  {s:'Incorrect Verb Tense',q:'Complete: Scientists ____ clinical trials in three phases.',opts:['are conducting','conduct','conducted'],a:1,why:'Use Present Simple for a standard, repeated process.'},
+  {s:'Paragraph Indentation',q:'Tap the paragraph format that follows academic indentation.',opts:['No first-line indent','First line indented','Every line indented'],a:1,why:'The first line should be indented about one tab / 0.5 inches.'},
+  {s:'Missing Phrasal Verbs',q:'Choose the phrasal verb: “Manufacturers ____ tests on vaccine lots.”',opts:['do','carry out','make'],a:1,why:'“Carry out tests” is the phrasal verb in the presentation.'},
+  {s:'Supporting Details',q:'What is missing after this step? “The FDA inspects the manufacturing facility.”',opts:['A reason explaining the inspection','Another unrelated step','A repeated version of the same sentence'],a:0,why:'Explain WHY the inspection happens: it ensures the equipment is reliable for large-scale production.'},
+  {s:'Complex Sentences',q:'Choose a suitable subordinating word: “____ the vaccines are packed, workers transport them.”',opts:['So','Once','And'],a:1,why:'“Once” introduces a dependent clause and creates a complex sentence.'},
+  {s:'Compound Sentences',q:'Choose the correct joining word: “The ACIP recommends the vaccine, ____ doctors can administer it.”',opts:['so','because','although'],a:0,why:'“So” is a coordinating conjunction joining two independent clauses and showing a result.'}
+ ];
+ let i=0;
+ function show(){
+  const t=tasks[i];document.getElementById('aCount').textContent=`${completed.size} of 8 completed`;document.getElementById('aBar').style.width=(completed.size/8*100)+'%';
+  document.getElementById('aArea').innerHTML=`<div class="card soft"><span class="pill">${t.s}</span><div class="question">${t.q}</div>${i===3?`<div class="indent-demo"><p id="indentText">Developing and delivering a vaccine to patients is a step-by-step process that protects public health.</p></div>`:''}<div class="options">${t.opts.map((o,j)=>`<button class="option" data-a="${j}"><span class="letter">${'ABC'[j]}</span><span>${o}</span></button>`).join('')}</div></div>`;
+  document.getElementById('aFeedback').innerHTML='';document.getElementById('aNext').disabled=true;document.getElementById('aNext').textContent=i===7?'Finish Stage 3':'Next skill →';
+  if(i===3){document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(+b.dataset.a===1)document.getElementById('indentText').classList.add('indented');else document.getElementById('indentText').classList.remove('indented');pick(+b.dataset.a)})}
+  else document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>pick(+b.dataset.a));
+ }
+ function pick(n){
+  let t=tasks[i],ok=n===t.a;if(ok)completed.add(i);
+  document.querySelectorAll('[data-a]').forEach((b,j)=>{b.disabled=true;if(j===t.a)b.classList.add('correct');if(j===n&&!ok)b.classList.add('incorrect')});
+  document.getElementById('aCount').textContent=`${completed.size} of 8 completed`;document.getElementById('aBar').style.width=(completed.size/8*100)+'%';
+  document.getElementById('aFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Exactly right!':'Not quite.'}</b> ${t.why}</div>`;
+  document.getElementById('aNext').disabled=false;
+ }
+ document.getElementById('aNext').onclick=()=>{if(i<7){i++;show()}else{markDone(2);document.getElementById('aArea').innerHTML=`<div class="card success"><h3>Stage 3 finished</h3><div class="score">${completed.size}/8</div><p>You completed ${completed.size} of the eight mini-challenges correctly. Revisit any stage to practise again.</p></div>`;document.getElementById('aFeedback').innerHTML='';document.querySelector('.actions').innerHTML='<button class="btn teal" onclick="goStage(3)">Continue to Construct →</button><button class="btn secondary" onclick="renderApply()">Try again</button>'}};
+ show();
+}
+function renderConstruct(){
+ app.innerHTML=`<section class="panel">${header('Stage 4 · Construct','Build stronger process sentences','Combine ideas from the vaccine process. Choose the structure, complete the sentence, and compare it with the model.','Sentence workshop')}
+ <div class="card soft"><h3>Workshop A · Make a complex sentence</h3><p class="lead">Join the two ideas using a subordinating word. Choose one, then build the sentence.</p>
+ <div class="sentence-builder"><div><label><b>Choose a subordinating word</b></label><select id="subWord"><option>Once</option><option>Before</option><option>After</option><option>When</option></select></div><div><label><b>Process ideas</b></label><div class="builder-output">The vaccines are packed.<br>Workers transport them using specialized cold chain refrigerators.</div></div></div>
+ <div class="builder-output" id="complexOut" style="margin-top:12px">Once the vaccines are packed, workers transport them using specialized cold chain refrigerators.</div>
+ <div class="feedback neutral">A complex sentence contains a dependent clause and a main clause.</div></div>
+ <div class="card soft"><h3>Workshop B · Make a compound sentence</h3><p class="lead">Connect two equally important ideas with a coordinating conjunction.</p>
+ <div class="builder-output">The ACIP recommends the vaccine.<br>Doctors can finally administer it to patients.</div>
+ <label for="coordWord"><b>Choose a coordinating conjunction</b></label><select id="coordWord"><option>so</option><option>and</option><option>but</option><option>yet</option><option>or</option><option>for</option><option>nor</option></select>
+ <div class="builder-output" id="compoundOut" style="margin-top:12px">The ACIP recommends the vaccine, so doctors can finally administer it to patients.</div>
+ <div class="feedback neutral">Remember FANBOYS: for, and, nor, but, or, yet, so. Use a comma before the conjunction.</div></div>
+ <div class="card"><h3>Workshop C · Add a supporting detail</h3><p>Improve this step by explaining WHY it happens.</p><div class="bad-example"><b>Basic step</b><p>Third, the FDA inspects the manufacturing facility.</p></div>
+ <textarea id="detailInput" placeholder="Add a sentence explaining why the FDA inspects the facility..."></textarea><div class="hint">Think about the equipment and reliable large-scale production.</div><button class="btn" id="detailCheck" style="margin-top:10px">Check my supporting detail</button><div id="detailFeedback"></div></div>
+ <div class="actions"><button class="btn teal" id="constructFinish">Complete Stage 4 →</button></div></section>`;
+ const sub=document.getElementById('subWord'),co=document.getElementById('complexOut');
+ sub.onchange=()=>co.textContent=`${sub.value} the vaccines are packed, workers transport them using specialized cold chain refrigerators.`;
+ const coord=document.getElementById('coordWord'),cp=document.getElementById('compoundOut');
+ coord.onchange=()=>cp.textContent=`The ACIP recommends the vaccine, ${coord.value} doctors can finally administer it to patients.`;
+ document.getElementById('detailCheck').onclick=()=>{
+  const v=document.getElementById('detailInput').value.toLowerCase();
+  const ok=['equipment','reliable','large-scale','production'].some(w=>v.includes(w));
+  document.getElementById('detailFeedback').innerHTML=ok?'<div class="feedback good">Good! Your detail explains the purpose of the inspection. A model answer is: “This step ensures that the equipment is reliable for large-scale production.”</div>':'<div class="feedback bad">Try again. Explain WHY the FDA checks the facility. Mention reliable equipment or large-scale production.</div>';
+ };
+ document.getElementById('constructFinish').onclick=()=>{markDone(3);document.getElementById('constructFinish').outerHTML='<button class="btn teal" onclick="goStage(4)">Continue to Final Challenge →</button>';};
+}
+const modelParagraph='Developing and delivering a vaccine to patients is a step-by-step process that protects public health. First, researchers carry out basic research and early experiments. In particular, scientists work carefully in laboratories to identify safe antigens that fight disease. Second, medical teams set up clinical trials. During this phase, doctors test the vaccine on human volunteers to check its safety. Third, a pharmaceutical company begins to produce the vaccine. Specifically, once the health tests succeed, specialized factories manufacture thousands of doses. Next, quality control teams perform safety testing, and workers pack the doses. For example, factory staff place the individual vaccine bottles carefully into sterile containers. After that, companies transport the shipments to the hospital. To do this, they send out refrigerated trucks, so drivers can deliver the vaccines safely without spoiling. Finally, medical staff give the injection to patients. As a result, when the shipments arrive at the clinic, nurses vaccinate people to build community immunity.';
+function renderFinal(){
+ app.innerHTML=`<section class="panel">${header('Stage 5 · Final Challenge','Write your own process paragraph','Your task: explain how a vaccine reaches a patient. Use the six process steps and apply the eight writing skills you have practised.','Independent writing')}
+ <div class="card soft"><h3>Your writing brief</h3><p>Write one complete process paragraph explaining how a vaccine is developed and delivered to a patient. Organise the information in a logical sequence.</p>
+ <div class="choice-row"><span class="chip">1. Research & Experiments</span><span class="chip">2. Clinical Trials</span><span class="chip">3. Manufacturing</span><span class="chip">4. Quality Testing & Packing</span><span class="chip">5. Transporting</span><span class="chip">6. Administering</span></div></div>
+
+ <div class="clinic-box">
+  <div class="kicker">Personal Writing Clinic</div>
+  <h3>Write it. Check it. Improve it.</h3>
+  <p>Write or paste a sentence or short paragraph. The clinic will look for patterns related to the eight skills in this lesson and give you focused explanations and revision guidance.</p>
+  <label for="clinicText"><b>Your sentence or text</b></label>
+  <textarea id="clinicText" placeholder="Write your own sentence or paste a short paragraph here..." style="min-height:130px;margin:7px 0"></textarea>
+  <div class="actions"><button class="btn teal" id="clinicReview">Review my writing</button><button class="btn secondary" id="clinicClear">Clear</button></div>
+  <div id="clinicFeedback" aria-live="polite"></div>
+  <p class="lead" style="font-size:.82rem;margin-top:12px">Note: This built-in checker gives rule-based feedback on detectable language patterns. It does not use AI or replace a teacher’s review, and it cannot reliably judge meaning or identify every possible error.</p>
+ </div>
+
+ <label for="finalTitle"><b>Paragraph title</b></label><input id="finalTitle" class="text-input" placeholder="e.g. How a Vaccine Reaches a Patient" style="margin:7px 0 14px">
+ <label for="finalText"><b>Your paragraph</b></label><textarea id="finalText" style="min-height:260px;font-family:Georgia,serif;line-height:1.8" placeholder="Begin with a topic sentence. Remember to indent the first line in your final document."></textarea>
+ <div class="step-row" style="margin:8px 0 16px"><span id="wordCount">0 words</span><span id="sentenceCount">0 sentences</span></div>
+ <div class="card"><h3>Self-check: Have you included all eight skills?</h3><p class="lead">Tick each item after checking your paragraph.</p><div class="checklist" id="finalChecks">
+ ${['I used specific academic nouns instead of vague words.','I avoided inappropriate pronouns such as “you” and unclear “they”.','I used the Present Simple to describe the process.','I indented the first line of my paragraph.','I included phrasal verbs such as “carry out” or “send out”.','I explained HOW or WHY important steps happen.','I used complex sentences with words such as “before”, “after”, “once” or “when”.','I used compound sentences with a coordinating conjunction.'].map((x,i)=>`<label class="checkline"><input type="checkbox" class="finalCheck"><span>${x}</span></label>`).join('')}
+ </div></div>
+ <div class="actions"><button class="btn" id="reviewDraft">Review my draft</button><button class="btn secondary" id="showModel">Compare with model paragraph</button><button class="btn ghost" id="clearDraft">Clear draft</button></div>
+ <div id="draftFeedback"></div><div id="modelArea" class="hidden"></div>
+ <div class="actions"><button class="btn teal" id="finishFinal">Complete learning journey</button></div></section>`;
+ const clinicText=document.getElementById('clinicText');
+ document.getElementById('clinicReview').onclick=()=>{
+  const raw=clinicText.value.trim();
+  const out=document.getElementById('clinicFeedback');
+  if(!raw){out.innerHTML='<div class="feedback bad">Write a sentence or short paragraph first.</div>';return;}
+  const lower=raw.toLowerCase();
+  const findings=[];
+  const add=(title,why,example)=>findings.push(`<div class="clinic-item"><h4>${title}</h4><p>${why}</p><div class="revision"><b>How to improve it:</b> ${example}</div></div>`);
+
+  if(/\b(this|thing|everything)\b/i.test(raw)){
+   add('1. Vague language','Words such as “this”, “thing” or “everything” may leave the reader unsure what you mean. In academic writing, use a specific noun that names the process, object or idea.',
+   'Instead of “scientists study everything”, write “scientists study the vaccine antigen”.');
+  }
+  if(/\byou\b/i.test(raw)){
+   add('2. Inappropriate pronoun: “you”','Using “you” addresses the reader directly and may weaken the objective academic tone.',
+   'Name the people who perform the action. For example: “Researchers give the experimental vaccine to animal models.”');
+  }
+  if(/\b(they|he|she|it)\b/i.test(raw)){
+   add('2. Check pronoun clarity','A pronoun such as “they”, “he”, “she” or “it” can be unclear if its reference is not obvious. This is a prompt to review the sentence; the pronoun is not necessarily incorrect.',
+   'Repeat the specific noun when needed. For example, replace an unclear “they” with “the researchers” or “the medical team”.');
+  }
+  if(/\b(am|is|are|was|were)\s+\w+ing\b/i.test(raw)){
+   add('3. Possible verb-tense issue','A form of “be” followed by an -ing verb may be Present Continuous. A process paragraph describing a standard procedure usually uses the Present Simple.',
+   'For example: “Scientists are conducting clinical trials” → “Scientists conduct clinical trials”. Check the meaning before changing the tense.');
+  }
+  if(!/\b(carry out|set up|send out|give out|look into|check for|take part in)\b/i.test(raw)){
+   add('5. Add an appropriate phrasal verb','No common phrasal verb from this lesson was detected. Phrasal verbs can make process descriptions more precise and varied when they fit the meaning.',
+   'Consider expressions such as “carry out research”, “set up clinical trials” or “send out the shipments”. Use only the expression that matches your meaning.');
+  }
+  if(!/\b(ensures?|because|so that|to check|to ensure|reliable|for example|in particular|specifically|this step)\b/i.test(raw)){
+   add('6. Develop supporting details','Your text may describe what happens without explaining how or why. Add a relevant detail that clarifies the purpose or method of a step.',
+   'For example: “The FDA inspects the facility. This step ensures that the equipment is reliable for large-scale production.”');
+  }
+  if(!/\b(before|after|once|when)\b/i.test(raw)){
+   add('7. Try a complex sentence','No common subordinating word from this lesson was detected. You can connect a dependent clause to a main clause using “before”, “after”, “once” or “when”.',
+   'For example: “Once the vaccines are packed, workers transport them using specialized refrigerators.”');
+  }
+  if(!/,\s*(for|and|nor|but|or|yet|so)\s+/i.test(raw)){
+   add('8. Try a compound sentence','No comma + FANBOYS pattern was detected. When two complete ideas are closely related, connect them with a coordinating conjunction.',
+   'For example: “The ACIP recommends the vaccine, so doctors can administer it to patients.” Make sure both sides can stand as complete sentences.');
+  }
+
+  const wordCount=raw.split(/\s+/).filter(Boolean).length;
+  const intro=`<div class="card"><h3>Your writing feedback</h3><p>You submitted <b>${wordCount} words</b>. The checker found <b>${findings.length} point(s)</b> to review.</p>`;
+  const result=findings.length?`<div class="clinic-result">${findings.join('')}</div>`:'<div class="feedback good">Great! The checker did not detect the common patterns it looks for. Still review your meaning, grammar and paragraph development carefully.';
+  out.innerHTML=intro+result+`<div class="feedback neutral">Indentation is a formatting feature, so it cannot be checked reliably in this text box. In your final document, indent the first line of the paragraph. Also remember that a pattern-based checker may miss errors or flag language that is correct in context.</div></div>`;
+ };
+ document.getElementById('clinicClear').onclick=()=>{clinicText.value='';document.getElementById('clinicFeedback').innerHTML='';};
+
+ const ta=document.getElementById('finalText');
+ function counts(){let v=ta.value.trim();let words=v?v.split(/\s+/).length:0;let sentences=v?v.split(/[.!?]+/).filter(x=>x.trim()).length:0;document.getElementById('wordCount').textContent=`${words} words`;document.getElementById('sentenceCount').textContent=`${sentences} sentences`;}
+ ta.oninput=counts;
+ document.getElementById('reviewDraft').onclick=()=>{
+  let v=ta.value.trim(),low=v.toLowerCase(),words=v?v.split(/\s+/).length:0;
+  if(!v){document.getElementById('draftFeedback').innerHTML='<div class="feedback bad">Write your paragraph before requesting feedback.</div>';return}
+  const checks=[
+   ['Specific language',!/\b(this|thing|everything)\b/i.test(v),'Look for vague words such as “this”, “thing” or “everything”. Replace them with specific nouns.'],
+   ['Objective pronouns',!/\byou\b/i.test(v),'Avoid second-person “you”. Name the people or groups clearly.'],
+   ['Present Simple',!/\b(am|is|are)\s+\w+ing\b/i.test(v),'Check for Present Continuous forms. Use Present Simple for standard process steps.'],
+   ['Phrasal verbs',/\b(carry out|set up|send out)\b/i.test(v),'Try including a phrasal verb such as “carry out”, “set up” or “send out”.'],
+   ['Supporting detail',/\b(ensures?|because|so that|to check|to ensure|reliable|for example|in particular)\b/i.test(v),'Add a detail explaining how or why at least one step happens.'],
+   ['Complex sentence',/\b(before|after|once|when)\b/i.test(v),'Join related steps using a subordinating word such as before, after, once or when.'],
+   ['Compound sentence',/,\s*(for|and|nor|but|or|yet|so)\s+/i.test(v),'Join two independent clauses with comma + a coordinating conjunction.']
+  ];
+  let report=checks.map(([name,ok,tip])=>`<div class="checkline"><span>${ok?'✅':'🔎'}</span><span><b>${name}:</b> ${ok?'A possible example was found.':tip}</span></div>`).join('');
+  document.getElementById('draftFeedback').innerHTML=`<div class="card"><h3>Draft review</h3><p>You have written <b>${words} words</b> in approximately <b>${v.split(/[.!?]+/).filter(x=>x.trim()).length} sentences</b>.</p><div class="checklist">${report}</div><div class="feedback neutral">This automated review looks for language patterns. It cannot fully judge meaning, accuracy, paragraph quality or whether your indentation is visible in the text box. Read your paragraph carefully before submitting it.</div></div>`;
+ };
+ document.getElementById('showModel').onclick=()=>{let m=document.getElementById('modelArea');m.classList.toggle('hidden');m.innerHTML=`<div class="card"><h3>Model paragraph · How a Vaccine Reaches a Patient</h3><p class="lead">Compare the sequence, details, vocabulary and sentence structures with your own writing.</p><div class="model"><p>${modelParagraph}</p></div></div>`};
+ document.getElementById('clearDraft').onclick=()=>{if(confirm('Clear your title, paragraph and self-checks?')){document.getElementById('finalTitle').value='';ta.value='';document.querySelectorAll('.finalCheck').forEach(c=>c.checked=false);counts();document.getElementById('draftFeedback').innerHTML='';document.getElementById('modelArea').classList.add('hidden')}};
+ document.getElementById('finishFinal').onclick=()=>{
+  const ticks=[...document.querySelectorAll('.finalCheck:checked')].length;
+  if(!ta.value.trim()){document.getElementById('draftFeedback').innerHTML='<div class="feedback bad">Write your paragraph before completing the challenge.</div>';return}
+  markDone(4);
+  document.getElementById('draftFeedback').innerHTML=`<div class="card success"><div class="score">${ticks}/8</div><h3>Learning journey completed!</h3><p>You checked ${ticks} of the eight writing skills. Save your paragraph by copying it into your document before closing this page.</p><button class="btn teal" onclick="window.print()">Print / Save as PDF</button></div>`;
+ };
+ counts();
+}
+function render(){
+ if(currentStage===0)renderRecognise();
+ if(currentStage===1)renderCorrect();
+ if(currentStage===2)renderApply();
+ if(currentStage===3)renderConstruct();
+ if(currentStage===4)renderFinal();
+ updateProgress();
+}
+render();
+</script>
+</body>
+</html>
